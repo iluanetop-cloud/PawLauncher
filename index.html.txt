@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paw Visual — Новое поколение лаунчеров</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --surface-hover: #1c1c28;
+            --accent: #a855f7;
+            --accent2: #22d3ee;
+            --text: #f0f0f5;
+            --text-dim: #8a8a95;
+            --border: #2a2a3a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* --- Навигация --- */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 20px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10, 10, 15, 0.8); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border); z-index: 1000;
+        }
+        .logo { font-size: 24px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 10px;}
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: var(--text-dim); text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent2); }
+        .btn-nav { 
+            background: var(--accent); color: #fff; padding: 10px 24px; border-radius: 8px; 
+            text-decoration: none; font-weight: 600; transition: 0.3s;
+        }
+        .btn-nav:hover { background: #c084fc; box-shadow: 0 0 15px var(--accent); }
+
+        /* --- Главный экран (Hero) --- */
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 100px 20px;
+            background: radial-gradient(circle at 50% 30%, rgba(168, 85, 247, 0.15) 0%, var(--bg) 70%);
+        }
+        .hero h1 {
+            font-size: 72px; font-weight: 800; line-height: 1.1; margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: 20px; color: var(--text-dim); max-width: 600px; margin-bottom: 40px; }
+        
+        .btn-download {
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            color: #fff; padding: 18px 50px; font-size: 20px; font-weight: 800;
+            border-radius: 12px; text-decoration: none; transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+        }
+        .btn-download:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(168, 85, 247, 0.6); }
+
+        /* --- Секции --- */
+        section { padding: 100px 50px; }
+        .section-title { font-size: 40px; font-weight: 800; text-align: center; margin-bottom: 60px; }
+        .section-title span { color: var(--accent); }
+
+        /* --- Возможности --- */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .feature-card {
+            background: var(--surface); border: 1px solid var(--border); padding: 40px; border-radius: 16px;
+            transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .feature-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .feature-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0; transition: 0.3s;
+        }
+        .feature-card:hover::before { opacity: 1; }
+        .feature-icon { font-size: 40px; margin-bottom: 20px; }
+        .feature-card h3 { font-size: 22px; margin-bottom: 10px; }
+        .feature-card p { color: var(--text-dim); line-height: 1.6; }
+
+        /* --- Гайд по установке --- */
+        .guide-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        .step {
+            display: flex; gap: 20px; background: var(--surface); padding: 30px; border-radius: 16px; border: 1px solid var(--border);
+        }
+        .step-num {
+            background: var(--accent); color: #fff; width: 50px; height: 50px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; font-size: 24px; font-weight: 800; flex-shrink: 0;
+        }
+        .step-content h3 { margin-bottom: 10px; font-size: 20px; }
+        .step-content p { color: var(--text-dim); line-height: 1.6; }
+
+        /* --- Отзывы --- */
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .review-card {
+            background: var(--surface); padding: 30px; border-radius: 16px; border: 1px solid var(--border);
+            position: relative;
+        }
+        .review-stars { color: #fbbf24; margin-bottom: 15px; font-size: 18px; }
+        .review-text { color: var(--text); font-style: italic; margin-bottom: 20px; line-height: 1.6; }
+        .review-author { display: flex; align-items: center; gap: 15px; }
+        .review-avatar { width: 40px; height: 40px; background: var(--accent); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; }
+        .review-name { font-weight: 600; }
+        .review-role { font-size: 12px; color: var(--text-dim); }
+
+        /* --- Футер --- */
+        footer {
+            text-align: center; padding: 50px; border-top: 1px solid var(--border);
+            color: var(--text-dim); display: flex; flex-direction: column; gap: 20px;
+        }
+        .social-links { display: flex; justify-content: center; gap: 20px; }
+        .social-links a { color: var(--text); text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .social-links a:hover { color: var(--accent2); }
+
+        /* --- Анимации --- */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .hero h1 { animation: fadeIn 1s ease-out; }
+        .hero p { animation: fadeIn 1s ease-out 0.2s; }
+        .btn-download { animation: fadeIn 1s ease-out 0.4s; }
+
+        @media (max-width: 768px) {
+            nav { padding: 20px; flex-direction: column; gap: 15px; }
+            .hero h1 { font-size: 48px; }
+            section { padding: 60px 20px; }
+            .step { flex-direction: column; text-align: center; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav>
+        <div class="logo">🐾 Paw <span>Visual</span></div>
+        <div class="nav-links">
+            <a href="#features">Возможности</a>
+            <a href="#guide">Установка</a>
+            <a href="#reviews">Отзывы</a>
+        </div>
+        <a href="#" class="btn-nav">Скачать</a>
+    </nav>
+
+    <!-- Главный экран -->
+    <header class="hero">
+        <h1>Твой Minecraft.<br>На новом уровне.</h1>
+        <p>Paw Visual — это не просто лаунчер. Это тёмный интерфейс в стиле Pulse, встроенные моды, мини-игры, кейсы и система прокачки.</p>
+        <a href="#" class="btn-download">⬇ Скачать Paw Launcher</a>
+    </header>
+
+    <!-- Возможности -->
+    <section id="features">
+        <h2 class="section-title">Всё, что нужно <span>в одном месте</span></h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🧩</div>
+                <h3>Моды из коробки</h3>
+                <p>Забудь про ручную установку. Лаунчер сам подтянет Fabric, скачает нужные моды и запустит игру.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Темы Pulse Visual</h3>
+                <p>Тёмная, Неон, Северное Сияние, Молния и даже Новогодняя. Настрой лаунчер под себя.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎁</div>
+                <h3>Кейсы и Кликер</h3>
+                <p>Открывай кейсы, собирай редкие аксессуары, качай их в Апгрейдере и зарабатывай клики с s1mple.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Faceit Статистика</h3>
+                <p>Встроенный трекер твоего ELO и уровня Faceit. Следи за прогрессом прямо из лаунчера.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛴</div>
+                <h3>Мини-игра Мопс</h3>
+                <p>Уникальная аркада прямо в лаунчере. Помоги мопсу удержаться на Сапсане на скорости 400 км/ч.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>ИИ-Чат</h3>
+                <p>Общайся с нейросетью или другими игроками прямо в лаунчере, не сворачивая игру.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Гайд по установке -->
+    <section id="guide" style="background: var(--surface);">
+        <h2 class="section-title">Как <span>установить</span>?</h2>
+        <div class="guide-container">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h3>Скачай установщик</h3>
+                    <p>Нажми на кнопку «Скачать» вверху страницы. Начнётся загрузка файла <b>PawLauncher.exe</b>.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h3>Запусти и авторизуйся</h3>
+                    <p>Открой скачанный файл. При первом запуске создай аккаунт (логин и пароль), чтобы сохранять свой прогресс, клики и скины.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h3>Выбери версию и играй</h3>
+                    <p>Введи свой ник, выбери версию Minecraft (например, 1.21.1) и нажми «Играть». Лаунчер сам скачает нужные файлы.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="reviews">
+        <h2 class="section-title">Что говорят <span>игроки</span></h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Лучший лаунчер для игры с модами. Раньше сидел на Lunar, но тут есть всё то же самое + халявные кейсы. Дизайн просто космос!"</p>
+                <div class="review-author">
+                    <div class="review-avatar">A</div>
+                    <div>
+                        <div class="review-name">Alex</div>
+                        <div class="review-role">Игрок Hypixel</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Кликер с s1mple — это гениально. Затягивает так, что забываю зайти в сам майнкрафт. Апгрейдер аксессуаров тоже топ."</p>
+                <div class="review-author">
+                    <div class="review-avatar">S</div>
+                    <div>
+                        <div class="review-name">Steve</div>
+                        <div class="review-role">Стример</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★☆</div>
+                <p class="review-text">"Очень ждал встроенную игру про мопса. Работает плавно, графика прикольная. Хотелось бы ещё больше тем, но и так отлично."</p>
+                <div class="review-author">
+                    <div class="review-avatar">N</div>
+                    <div>
+                        <div class="review-name">Notch</div>
+                        <div class="review-role">Ветеран Minecraft</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="logo">🐾 Paw Visual</div>
+        <p>© 2026 Paw Visual. Мы не связаны с Mojang или Microsoft.</p>
+        <div class="social-links">
+            <a href="https://discord.gg/GThwu5XNA">Discord</a>
+            <a href="#">Telegram</a>
+            <a href="#">YouTube</a>
+        </div>
+    </footer>
+
+</body>
+</html>
